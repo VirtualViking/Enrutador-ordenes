@@ -1,0 +1,62 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: enrutador-ordenes
+
+  datasource:
+    url: jdbc:h2:mem:ordenesdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:true}
+      path: ${H2_CONSOLE_PATH:/h2-console}
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
+
+# Configuración del Temporizador
+app:
+  timer:
+    # N_seg: Intervalo en segundos para ejecutar el tick
+    interval-seconds: ${TIMER_INTERVAL_SECONDS:15}
+    # Habilitar o deshabilitar el temporizador automático
+    enabled: ${TIMER_ENABLED:true}
+  sla:
+    # SLA_seg: Segundos límite antes de aplicar timeout
+    seconds: ${SLA_SECONDS:45}
+    # Estado al exceder SLA: VENCIDA o PENDIENTE
+    timeout-state: ${TIMEOUT_STATE:VENCIDA}
+  seed:
+    # Cargar datos semilla al iniciar
+    load-data: ${LOAD_SEED_DATA:true}
+
+# CORS Configuration
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:4200}
+
+# Logging
+logging:
+  level:
+    root: ${LOGGING_LEVEL_ROOT:INFO}
+    com.enrutador: ${LOGGING_LEVEL_APP:DEBUG}
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
